@@ -33,7 +33,7 @@ input,select{font:inherit;color:var(--tx);background:var(--in);border:1px solid 
 tr.sun td{background:var(--pr2)}.st{font-size:12px;color:var(--mu)}.ok{color:var(--ok)}.wa{color:var(--wa)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .slip{max-width:680px;margin:auto}.slip h2{text-align:center;margin:4px 0}.slip table td{padding:5px 8px}.slip .tot td{font-weight:700;border-top:2px solid var(--tx)}
-.bank th,#bl th,.slip th{position:static!important}tr.ft>th{position:sticky!important;bottom:0;z-index:3;box-shadow:0 -2px 0 var(--bd)}table.fz tr.ft>th:first-child{left:0;z-index:4}nav{position:sticky;top:var(--hh,56px);z-index:5;background:var(--bg)}.stk{position:sticky;top:var(--hh2,110px);z-index:4}.side{position:sticky;top:var(--hh3,150px);max-height:calc(100vh - var(--hh3,150px) - 20px)}input.s{width:54px}table.fz td:nth-child(-n+2){background:var(--card)}table.fz td:nth-child(1),table.fz tr:first-child>th:nth-child(1){position:sticky;left:0;z-index:2}table.fz td:nth-child(2),table.fz tr:first-child>th:nth-child(2){position:sticky;left:var(--w1,90px);z-index:2}table.fz tr:first-child>th:nth-child(-n+2){z-index:4}#md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;align-items:center;justify-content:center}#md .card{min-width:300px;max-width:90vw;margin:0}#ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none}tr.gray{background:rgba(128,128,128,.22)}tr.gray td{color:var(--mu)}tr.gray input,tr.gray select{opacity:.6}.btn.gr{opacity:.5}@media print{.slip{width:128mm;font-size:12px}.slip table td{padding:3px 6px}#md,#ts{display:none!important}header,nav,.np{display:none!important}body{background:#fff;color:#000}.card{border:0}}
+.bank th,#bl th,.slip th{position:static!important}tr.ft>th{position:sticky!important;bottom:0;z-index:3;box-shadow:0 -2px 0 var(--bd)}table.fz tr.ft>th:first-child{left:0;z-index:4}table.fz3 tr.ft>th:nth-child(2){left:var(--w12,250px);z-index:4}nav{position:sticky;top:var(--hh,56px);z-index:5;background:var(--bg)}.stk{position:sticky;top:var(--hh2,110px);z-index:4}.side{position:sticky;top:var(--hh3,150px);max-height:calc(100vh - var(--hh3,150px) - 20px)}input.s{width:54px}table.fz td:nth-child(-n+2),table.fz3 td:nth-child(3){background:var(--card)}table.fz td:nth-child(1),table.fz tr:first-child>th:nth-child(1){position:sticky;left:0;z-index:2}table.fz td:nth-child(2),table.fz tr:first-child>th:nth-child(2){position:sticky;left:var(--w1,90px);z-index:2}table.fz3 td:nth-child(3),table.fz3 tr:first-child>th:nth-child(3){position:sticky;left:var(--w12,250px);z-index:2}table.fz tr:first-child>th:nth-child(-n+2),table.fz3 tr:first-child>th:nth-child(3){z-index:4}tr.emp-exp>td{position:static!important;left:auto!important;background:var(--bg)!important;text-align:left!important;padding:12px 14px!important;white-space:normal!important}.emp-exp-box{position:sticky;left:14px;width:min(1040px,calc(100vw - 76px));background:var(--card);border:1px solid var(--pr);border-radius:12px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.07)}.emp-exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px 12px;margin:10px 0}.emp-exp-grid label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}.emp-exp-grid input,.emp-exp-grid select{width:100%;font-size:14px;color:var(--tx)}.emp-exp-box table{font-size:13px;margin-top:8px}.emp-exp-box table td,.emp-exp-box table th{position:static!important;left:auto!important;z-index:auto!important;white-space:normal!important}.emp-exp-box table th{background:var(--pr2)!important}.emp-exp-box table td{background:var(--card)!important}#md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;align-items:center;justify-content:center}#md .card{min-width:300px;max-width:90vw;margin:0}#ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none}tr.gray{background:rgba(128,128,128,.22)}tr.gray td{color:var(--mu)}tr.gray input,tr.gray select{opacity:.6}.btn.gr{opacity:.5}@media print{.slip{width:128mm;font-size:12px}.slip table td{padding:3px 6px}#md,#ts{display:none!important}header,nav,.np{display:none!important}body{background:#fff;color:#000}.card{border:0}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -62,10 +62,12 @@ const LV=['','Phép năm','Lễ hưởng lương','Nghỉ việc riêng','Nghỉ
 const P0={base:26,hr:8,meal:35000,thC:4,thO:3.5,ccGap:1,ccDay:1,bh:.08,yt:.015,tn:.01,df:.005,cBh:.17,cTn:.005,cYt:.03,cTN:.01,kp:.02,ref:2530000,reg:5310000,mealTax:1200000,self:15500000,dep:6200000,r0:1.5,r1:2,r2:3,otMin:0};
 const PD=[['Chấm công & phụ cấp',[['base','Công chuẩn tính lương ngày','n'],['hr','Số giờ / ngày công','n'],['meal','Tiền cơm / ăn ca (đ)','m'],['thC','Ngưỡng giờ có cơm hành chính','n'],['thO','Ngưỡng giờ OT có ăn ca','n'],['ccGap','Chuyên cần: số công được thiếu','n'],['ccDay','Chuyên cần: số ngày lương thưởng','n']]],['Hệ số tăng ca',[['r0','OT ngày thường','p'],['r1','OT ngày nghỉ hằng tuần','p'],['r2','OT ngày lễ/Tết','p'],['otMin','Lương OT tối thiểu / giờ (VD: 73.125; 0 = theo hệ số) (đ)','m']]],['Người lao động đóng',[['bh','BHXH','p'],['yt','BHYT','p'],['tn','BHTN','p'],['df','Đoàn phí công đoàn (thu sau)','p']]],['Công ty đóng',[['cBh','BHXH','p'],['cTn','BHTNLĐ-BNN','p'],['cYt','BHYT','p'],['cTN','BHTN','p'],['kp','Kinh phí công đoàn (KPCĐ)','p']]],['Mức trần & thuế',[['ref','Mức tham chiếu (lương cơ sở) (đ)','m'],['reg','Lương tối thiểu vùng (đ)','m'],['mealTax','Miễn thuế phụ cấp ăn / tháng (đ)','m'],['self','Giảm trừ bản thân (đ)','m'],['dep','Giảm trừ mỗi người phụ thuộc (đ)','m']]]];
 const BK_REG0='Mẫu số: 02- LĐTL\n(Ban hành theo QĐ số: 48/2006/QĐ-BTC\nNgày 14/9/2006 của Bộ trưởng BTC)',BK_CW0=[44,175,175,118,130,130,112,150],BK_COLS=['STT','TÊN CÓ DẤU','HỌ TÊN CBNV','SỐ CCCD','SỐ TÀI KHOẢN','NGÂN HÀNG','SỐ TIỀN','GHI CHÚ'],bkCfg0=()=>({reg:BK_REG0,titles:{},cw:[...BK_CW0]});
-let S,tab='ov',cur=0,db=null,localOnly=false,lastT=0,timer=null,ovk='',stM=[1,2,3],stB=[],XP='m',prEdit=false,tu1Edit=false,remEdit=false,bkCfgOpen=false,draft0=null,draft1=null,draftAdv1=null,pendingCell=null;
-const emp0=(i,n,s,d)=>({id:i,n,sal:s,bh:s,dep:d,adj:0,cccd:'',dob:'',sex:'',pos:'',hd:'',hdd:'',st:'Đang làm việc',acc:'',bank:''});
+let S,tab='ov',cur=0,db=null,localOnly=false,lastT=0,timer=null,ovk='',stM=[1,2,3],stB=[],XP='m',prEdit=false,tu1Edit=false,remEdit=false,bkCfgOpen=false,empExp=null,draft0=null,draft1=null,draftAdv1=null,pendingCell=null;
+const emp0=(i,n,s,d)=>({id:i,n,sal:s,bh:s,dep:d,adj:0,cccd:'',dob:'',sex:'',pos:'',hd:'',hdd:'',st:'Đang làm việc',acc:'',bank:'',hist:[]});
+const empSnap=e=>({sal:R(e?.sal||0),bh:R(e?.bh||0),pos:String(e?.pos||''),hd:String(e?.hd||''),dep:+e?.dep||0,st:ST.includes(e?.st)?e.st:'Đang làm việc'});
+function sortEmpHist(h){return(Array.isArray(h)?h:[]).filter(x=>x&&x.eff).map(x=>({id:x.id||('h'+Math.random().toString(36).slice(2,8)),eff:String(x.eff),qd:String(x.qd||''),note:String(x.note||''),prev:empSnap(x.prev||{}),next:empSnap(x.next||{}),createdAt:+x.createdAt||0})).sort((a,b)=>a.eff.localeCompare(b.eff)||a.createdAt-b.createdAt)}
 const seed=()=>({co:{n:'',a:'',t:''},m:11,y:2026,p:{...P0},pHist:{'0000-01':{...P0}},locks:{},emps:[emp0('NV001','Nguyễn Văn A (ví dụ)',10400000,0),emp0('NV002','Trần Thị B (ví dụ)',8320000,1),emp0('NV003','Lê Văn C (ví dụ)',12480000,0)],days:{},att:{},cc:{},bon:[],adv:{},adv2:{},ovr:{},ovr15:{},ovr16:{},bankCfg:bkCfg0(),bt:[{id:'b1',name:'Thưởng Tết',ym:'2026-02',amt:{},on:{},saved:false}]});
-const norm=o=>{const b=seed(),bc=o.bankCfg||{};const cw=Array.isArray(bc.cw)&&bc.cw.length===8?bc.cw.map(x=>Math.max(36,Math.min(500,R(x)||100))):[...BK_CW0];const rawBt=o.bt||(o.bon&&o.bon.length?mig(o.bon,o.emps):b.bt);const baseP={...P0,...(o.p||{})};const rawHist=o.pHist&&typeof o.pHist==='object'?o.pHist:{};const pHist={};Object.keys(rawHist).forEach(k=>{if(rawHist[k]&&typeof rawHist[k]==='object')pHist[k]={...P0,...rawHist[k]};});if(!pHist['0000-01'])pHist['0000-01']={...baseP};const locks={};if(o.locks&&typeof o.locks==='object'){Object.keys(o.locks).forEach(k=>{if(o.locks[k]&&typeof o.locks[k]==='object')locks[k]=o.locks[k];});}return{...b,...o,co:{...b.co,...(o.co||{})},bankCfg:{reg:bc.reg??BK_REG0,titles:{...(bc.titles||{})},cw},bt:rawBt.map(x=>({...x,amt:x.amt||{},on:x.on||{},saved:x.saved!==undefined?x.saved:Object.values(x.amt||{}).some(v=>+v>0)})),p:baseP,pHist,locks,bon:o.bon||[],adv:o.adv||{},adv2:o.adv2||{},ovr:o.ovr||{},ovr15:o.ovr15||{},ovr16:o.ovr16||{},emps:(o.emps||[]).map(e=>({...emp0('','',0,0),...e})).sort((a,b)=>(a.st=='Nghỉ hẳn')-(b.st=='Nghỉ hẳn'))}};
+const norm=o=>{const b=seed(),bc=o.bankCfg||{};const cw=Array.isArray(bc.cw)&&bc.cw.length===8?bc.cw.map(x=>Math.max(36,Math.min(500,R(x)||100))):[...BK_CW0];const rawBt=o.bt||(o.bon&&o.bon.length?mig(o.bon,o.emps):b.bt);const baseP={...P0,...(o.p||{})};const rawHist=o.pHist&&typeof o.pHist==='object'?o.pHist:{};const pHist={};Object.keys(rawHist).forEach(k=>{if(rawHist[k]&&typeof rawHist[k]==='object')pHist[k]={...P0,...rawHist[k]};});if(!pHist['0000-01'])pHist['0000-01']={...baseP};const locks={};if(o.locks&&typeof o.locks==='object'){Object.keys(o.locks).forEach(k=>{if(o.locks[k]&&typeof o.locks[k]==='object')locks[k]=o.locks[k];});}return{...b,...o,co:{...b.co,...(o.co||{})},bankCfg:{reg:bc.reg??BK_REG0,titles:{...(bc.titles||{})},cw},bt:rawBt.map(x=>({...x,amt:x.amt||{},on:x.on||{},saved:x.saved!==undefined?x.saved:Object.values(x.amt||{}).some(v=>+v>0)})),p:baseP,pHist,locks,bon:o.bon||[],adv:o.adv||{},adv2:o.adv2||{},ovr:o.ovr||{},ovr15:o.ovr15||{},ovr16:o.ovr16||{},emps:(o.emps||[]).map(e=>({...emp0('','',0,0),...e,hist:sortEmpHist(e.hist)})).sort((a,b)=>(a.st=='Nghỉ hẳn')-(b.st=='Nghỉ hẳn'))}};
 function ex(){const a=S.att,k=(i,d)=>i+'|2026-11-'+pad(d);for(let d=1;d<=30;d++){if(new Date(2026,10,d).getDay()==0)continue;['NV001','NV002','NV003'].forEach(i=>a[k(i,d)]={h:8});}
 a[k('NV001',10)]={h:0,lv:'Nghỉ không lương'};a[k('NV001',4)].oh=2;a[k('NV001',4)].om=30;a[k('NV001',15)]={oh:4};a[k('NV002',12)]={h:0,lv:'Phép năm'};a[k('NV002',20)]={h:6,m:30};a[k('NV002',25)]={h:0,lv:'Nghỉ việc riêng'};a[k('NV003',7)].oh=3;a[k('NV003',7)].om=30;a[k('NV003',22)]={oh:3,tick:1};}
 const lg=k=>{try{return localStorage.getItem(k)}catch{return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -113,17 +115,32 @@ function paramsOf(y=S.y,m=S.m){
   const h=S.pHist||{};
   return{...P0,...(h[pKeyOf(y,m)]||S.p||{})};
 }
+function empOn(e,dateStr){
+  const h=e&&Array.isArray(e.hist)?e.hist:[];
+  if(!h.length)return empSnap(e||{});
+  if(dateStr<h[0].eff)return empSnap(h[0].prev);
+  let res=h[0].next;
+  for(let i=0;i<h.length;i++){
+    if(h[i].eff<=dateStr)res=h[i].next;
+    else break;
+  }
+  return empSnap(res);
+}
 function actsOf(y=S.y,m=S.m){
   const K=ymk(y,m),lk=S.locks?.[K];
   if(lk&&Array.isArray(lk.emps))return lk.emps;
-  return S.emps.filter(e=>e.st!='Nghỉ hẳn'||Boolean(S.ovr?.[e.id+'|'+K]&&Object.keys(S.ovr[e.id+'|'+K]).length));
+  const d1=K+'-01',d2=K+'-'+pad(nd(y,m));
+  return S.emps.filter(e=>{
+    const s1=empOn(e,d1).st,s2=empOn(e,d2).st;
+    return s1!='Nghỉ hẳn'||s2!='Nghỉ hẳn'||Boolean(S.ovr?.[e.id+'|'+K]&&Object.keys(S.ovr[e.id+'|'+K]).length);
+  }).map(e=>({...e,...empOn(e,d2)}));
 }
 function lockPeriod(y=S.y,m=S.m){
   if(prEdit||tu1Edit||remEdit)return alert('Vui lòng bấm Lưu hoặc Hủy thay đổi trước khi khóa sổ.');
   const K=ymk(y,m);
   if(isLocked(y,m))return;
   ask(`Khóa sổ kỳ lương tháng ${m}/${y}? Sau khi khóa, toàn bộ số liệu tháng ${m}/${y} sẽ được chốt cố định (không tự tính lại khi đổi hệ số/lương) và không thể chỉnh sửa cho đến khi mở sổ lại.`,()=>{
-    const emps=act().map(e=>({...e})),adv15={},full={},p={...paramsOf(y,m)};
+    const emps=actsOf(y,m).map(e=>({...e})),adv15={},full={},p={...paramsOf(y,m)};
     emps.forEach(e=>{
       adv15[e.id]=calc(e,y,m,15,false);
       full[e.id]=calc(e,y,m,0,false);
@@ -152,29 +169,34 @@ function calc(e,y=S.y,m=S.m,dm=0,useDraft=false){
     if(snap)return snap;
     return{std:0,paid:0,ok:false,ccv:0,advc:0,adv:0,rem:0,wage:0,oT:0,cH:0,cO:0,cT:0,chuyen:0,inc:0,bon:0,tot:0,meal:0,bh:0,yt:0,tn:0,ded:0,tk:0,gt:0,tt:0,tx:0,net:0,df:0,cb:0,ct:0,cy:0,cn:0,kp:0,co:0,cost:0,ov:{}};
   }
-  const p=paramsOf(y,m),wl=p.hr*60,hs=e.sal/p.base/p.hr,rate=[p.r0,p.r1,p.r2],otMin=+p.otMin||0;
+  const p=paramsOf(y,m),wl=p.hr*60,rate=[p.r0,p.r1,p.r2],otMin=+p.otMin||0;
   const ov=(useDraft?(dm===15?draft1:draft0):(dm===15?S.ovr15:S.ovr))?.[e.id+'|'+K]||{};
   const pick=(k,def)=>(ov[k]!==undefined&&ov[k]!==''&&ov[k]!==null)?R(ov[k]):R(def);
   const dStart=1,dEnd=dm===15?Math.min(15,nd(y,m)):nd(y,m);
-  let std=0,paid=0,cc=0,ot=0,otEx=0,cH0=0,cO0=0,cT0=0;
+  let std=0,paid=0,cc=0,wageRaw=0,ot=0,otEx=0,cH0=0,cO0=0,cT0=0;
   for(let d=dStart;d<=dEnd;d++){
+    const dStr=K+'-'+pad(d),ed=empOn(e,dStr),hs=ed.sal/p.base/p.hr;
     const t=dtype(y,m,d);if(t!='Nghỉ hằng tuần')std++;
-    const a=S.att[e.id+'|'+K+'-'+pad(d)]||{},bt=(+a.h||0)*60+(+a.m||0),om=(+a.oh||0)*60+(+a.om||0),cg=Math.min(1,bt/wl),lv=a.lv||'',pd=Math.min(1,cg+(lv=='Phép năm'||lv=='Lễ hưởng lương'?1:0)),c2=Math.min(1,cg+(lv=='Lễ hưởng lương'?1:0)),rt=+a.rate||rate[DT.indexOf(t)]||1.5;
+    const a=S.att[e.id+'|'+dStr]||{},bt=(+a.h||0)*60+(+a.m||0),om=(+a.oh||0)*60+(+a.om||0),cg=Math.min(1,bt/wl),lv=a.lv||'',pd=Math.min(1,cg+(lv=='Phép năm'||lv=='Lễ hưởng lương'?1:0)),c2=Math.min(1,cg+(lv=='Lễ hưởng lương'?1:0)),rt=+a.rate||rate[DT.indexOf(t)]||1.5;
     const otRate=Math.max(hs*rt,otMin);
-    paid+=pd;cc+=c2;ot+=om/60*otRate;otEx+=om/60*Math.max(otRate-hs,0);if(bt>=p.thC*60)cH0+=p.meal;if(om>=p.thO*60)cO0+=p.meal;if(a.tick)cH0+=p.meal
+    paid+=pd;cc+=c2;wageRaw+=pd*ed.sal/p.base;ot+=om/60*otRate;otEx+=om/60*Math.max(otRate-hs,0);if(bt>=p.thC*60)cH0+=p.meal;if(om>=p.thO*60)cO0+=p.meal;if(a.tick)cH0+=p.meal
   }
+  const ee=empOn(e,K+'-'+pad(dEnd));
   if(!dm)std+=+e.adj||0;
   if(ov.std!==undefined&&ov.std!==''&&ov.std!==null&&!isNaN(+ov.std))std=+ov.std;
-  if(ov.paid!==undefined&&ov.paid!==''&&ov.paid!==null&&!isNaN(+ov.paid))paid=+ov.paid;
+  if(ov.paid!==undefined&&ov.paid!==''&&ov.paid!==null&&!isNaN(+ov.paid)){
+    paid=+ov.paid;
+    wageRaw=paid*ee.sal/p.base;
+  }
   const ok=S.cc[e.id+'|'+K]||Math.round(cc*1e10)>=Math.round((std-p.ccGap)*1e10);
-  const wage=pick('wage',paid*e.sal/p.base),oT=pick('oT',ot),cH=pick('cH',cH0),cO=pick('cO',cO0),cT=pick('cT',cT0),chuyen=dm?0:pick('chuyen',ok?p.ccDay*e.sal/p.base:0);
+  const wage=pick('wage',wageRaw),oT=pick('oT',ot),cH=pick('cH',cH0),cO=pick('cO',cO0),cT=pick('cT',cT0),chuyen=dm?0:pick('chuyen',ok?p.ccDay*ee.sal/p.base:0);
   const inc=R(wage+oT+cH+cO+cT+chuyen),bon=0,tot=pick('tot',inc),meal=R(cH+cO+cT);
-  const cs=Math.min(e.bh,p.ref*20),ct_base=Math.min(e.bh,p.reg*20);
+  const cs=Math.min(ee.bh,p.ref*20),ct_base=Math.min(ee.bh,p.reg*20);
   // Các khoản BHXH, BHTNLĐ, BHTN, BHYT, Đoàn phí, KPCĐ tính từng NLĐ và làm tròn hàng đơn vị
   const bh=pick('bh',cs*p.bh),yt=pick('yt',cs*p.yt),tn=pick('tn',ct_base*p.tn),ded=R(bh+yt+tn);
-  const tk=pick('tk',tot-Math.min(meal,R(p.mealTax))-R(otEx)),gt=pick('gt',p.self+(+e.dep||0)*p.dep),tt=pick('tt',Math.max(0,tk-ded-gt)),tx=pick('tx',tax(tt));
+  const tk=pick('tk',tot-Math.min(meal,R(p.mealTax))-R(otEx)),gt=pick('gt',p.self+(+ee.dep||0)*p.dep),tt=pick('tt',Math.max(0,tk-ded-gt)),tx=pick('tx',tax(tt));
   const net=pick('net',tot-ded-tx);
-  const cb=pick('cb',cs*p.cBh),cn_tnld=pick('ct',cs*p.cTn),cy=pick('cy',cs*p.cYt),cu_bhtn=pick('cn',ct_base*p.cTN),kp=pick('kp',e.bh*p.kp),co=R(cb+cn_tnld+cy+cu_bhtn);
+  const cb=pick('cb',cs*p.cBh),cn_tnld=pick('ct',cs*p.cTn),cy=pick('cy',cs*p.cYt),cu_bhtn=pick('cn',ct_base*p.cTN),kp=pick('kp',ee.bh*p.kp),co=R(cb+cn_tnld+cy+cu_bhtn);
   const advc=pick('advc',wage+oT+cH+cO);
   let adv=0;
   if(!dm){
@@ -185,8 +207,8 @@ function calc(e,y=S.y,m=S.m,dm=0,useDraft=false){
     const o=m1[e.id+'|'+K];
     adv=(o!==undefined&&o!=='')?R(o):advc;
   }
-  const rem=pick('rem',net-adv),df=pick('df',Math.min(e.bh*p.df,p.ref*.1)),cost=pick('cost',tot+co+kp);
-  return{std,paid,ok,ccv:cc,advc,adv,rem,wage,oT,cH,cO,cT,chuyen,inc,bon,tot,meal,bh,yt,tn,ded,tk,gt,tt,tx,net,df,cb,ct:cn_tnld,cy,cn:cu_bhtn,kp,co,cost,ov}
+  const rem=pick('rem',net-adv),df=pick('df',Math.min(ee.bh*p.df,p.ref*.1)),cost=pick('cost',tot+co+kp);
+  return{std,paid,ok,ccv:cc,advc,adv,rem,wage,oT,cH,cO,cT,chuyen,inc,bon,tot,meal,bh,yt,tn,ded,tk,gt,tt,tx,net,df,cb,ct:cn_tnld,cy,cn:cu_bhtn,kp,co,cost,sal:ee.sal,bhSal:ee.bh,pos:ee.pos,ov}
 }
 async function pushCloud(){
   if(!db||localOnly)return;
@@ -255,14 +277,108 @@ ch(()=>{a.forEach(r=>{const id=String(r[0]||'').trim(),d=dt(r[2]);if(!id||!d)ret
 const k=id+'|'+d;let rt=nm(r[10]);if(rt>=100)rt/=100;const o={h:nm(r[5]),m:nm(r[6]),oh:nm(r[7]),om:nm(r[8]),lv:LV.includes(String(r[9]))?String(r[9]):'',rate:[1.5,2,3].includes(rt)?rt:undefined,tick:r[11]?1:undefined};
 Object.keys(o).forEach(x=>{if(o[x]===undefined||o[x]==='')delete o[x]});if(Object.keys(o).length)S.att[k]=o;else delete S.att[k];
 const t=String(r[4]).trim();if(DT.includes(t)){const dd=new Date(d),def=dd.getDay()==0?'Nghỉ hằng tuần':'Làm việc';if(t!=def)S.days[d]=t;else delete S.days[d]}n++})});render();alert('Đã nhập '+n+' dòng chấm công'+(bad?' ('+bad+' dòng bị bỏ vì mã NV không có trong danh mục)':'')+(lkSkip?' ('+lkSkip+' dòng bỏ qua vì tháng đã khóa sổ)':''))});i.value=''}
-function fix(){const h=$('header'),n=$('#nav'),r=document.documentElement.style,k=document.querySelector('main .stk');r.setProperty('--hh',h.offsetHeight+'px');r.setProperty('--hh2',(h.offsetHeight+n.offsetHeight)+'px');r.setProperty('--hh3',(h.offsetHeight+n.offsetHeight+(k?k.offsetHeight+10:0))+'px');document.querySelectorAll('table.fz').forEach(t=>{const c=t.querySelector('td');t.style.setProperty('--w1',(c?c.offsetWidth:90)+'px')});document.querySelectorAll('table.two').forEach(t=>t.style.setProperty('--h1',t.rows[0].offsetHeight+'px'))}
+function fix(){const h=$('header'),n=$('#nav'),r=document.documentElement.style,k=document.querySelector('main .stk');r.setProperty('--hh',h.offsetHeight+'px');r.setProperty('--hh2',(h.offsetHeight+n.offsetHeight)+'px');r.setProperty('--hh3',(h.offsetHeight+n.offsetHeight+(k?k.offsetHeight+10:0))+'px');document.querySelectorAll('table.fz').forEach(t=>{const tds=t.querySelectorAll('tr:has(td) td'),c1=tds[0]||t.rows[0]?.cells?.[0],c2=tds[1]||t.rows[0]?.cells?.[1],w1=c1?c1.offsetWidth:90,w2=c2?c2.offsetWidth:160;t.style.setProperty('--w1',w1+'px');t.style.setProperty('--w12',(w1+w2)+'px')});document.querySelectorAll('table.two').forEach(t=>t.style.setProperty('--h1',t.rows[0].offsetHeight+'px'))}
 addEventListener('resize',fix);
 const KP={ov:{t:'Nhân viên',k:['tot','ded','net']},tot:{t:'Tổng thu nhập',k:['wage','oT','meal','chuyen','tot']},tx:{t:'Thuế TNCN',k:['tk','gt','tt','tx']},net:{t:'Thực nhận',k:['tot','ded','tx','net','df']},co:{t:'Công ty đóng BH + KPCĐ',k:['cb','ct','cy','cn','kp']},cost:{t:'Tổng chi phí DN',k:['tot','co','kp','cost']}};
 function ov(){const E=actsOf(),r=E.map(e=>calc(e)),s=k=>r.reduce((a,x)=>a+x[k],0),K=(k,l,v)=>`<div class="kpi ${ovk==k?'on':''}" onclick="ovk=ovk=='${k}'?'':'${k}';render()"><span>${l}</span><b>${v}</b></div>`;
 let d='';if(ovk){const c=KP[ovk];d=`<div class="card wrap"><b>${c.t} – tháng ${S.m}/${S.y}${isLocked()?' · 🔒 Đã khóa sổ':''}</b><table><tr><th>Mã</th><th>Họ tên</th>${c.k.map(k=>`<th>${LB[k]}</th>`).join('')}</tr>${E.map((e,i)=>`<tr><td>${esc(e.id)}</td><td class="l">${esc(e.n)}</td>${c.k.map(k=>`<td>${F(r[i][k])}</td>`).join('')}</tr>`).join('')}<tr class="ft"><th colspan="2">TỔNG</th>${c.k.map(k=>`<th>${F(s(k))}</th>`).join('')}</tr></table></div>`}
 return `${isLocked()?`<div class="lock-bar"><span>🔒 Kỳ lương <b>${S.m}/${S.y}</b> đã khóa sổ — số liệu được chốt cố định.</span><button class="btn" onclick="unlockPeriod()">Mở sổ lại</button></div>`:''}<div class="kpis">${K('ov','Nhân viên',E.length)}${K('tot','Tổng thu nhập',F(s('tot')))}${K('tx','Thuế TNCN',F(s('tx')))}${K('net','Thực nhận',F(s('net')))}${K('co','Công ty đóng BH',F(s('co')+s('kp')))}${K('cost','Tổng chi phí DN',F(s('cost')))}</div><div class="st" style="margin-bottom:10px">Bấm vào một ô để xem chi tiết từng nhân viên.</div>${d}`}
-function em(){const M=(i,k)=>`<td style="text-align:right"><input class="m" style="text-align:right" inputmode="numeric" value="${F(S.emps[i][k]||0)}" onchange="ch(()=>S.emps[${i}].${k}=R(+this.value.replace(/[^0-9]/g,'')));this.value=F(S.emps[${i}].${k})"></td>`,I=(i,k,t='text',w='w')=>`<td class="l"><input class="${w}" type="${t}" value="${esc(S.emps[i][k]??'')}" onchange="ch(()=>S.emps[${i}].${k}=${t=='number'?'+':''}this.value)"></td>`,SE=(i,k,o)=>`<td><select onchange="ch(()=>S.emps[${i}].${k}=this.value)">${o.map(x=>`<option ${x==S.emps[i][k]?'selected':''}>${x}</option>`).join('')}</select></td>`;
-return `<div class="card wrap"><div class="row"><button class="btn pr" onclick="ch(()=>{S.emps.push(emp0('NV'+String(S.emps.length+1).padStart(3,'0'),'',0,0));srt()});render()">+ Thêm nhân viên</button><label class="btn">Import (Excel/CSV)<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impEmp(this)"></label><button class="btn" onclick="tpl()">Tải file mẫu</button><span class="st">Cột import theo đúng thứ tự bảng. Nghỉ hẳn: không lên bảng lương, xếp cuối; vẫn hiện ở thống kê nếu có số liệu trong kỳ.</span></div><table class="fz"><tr>${EH.map(h=>`<th>${h}</th>`).join('')}<th></th></tr>${S.emps.map((e,i)=>`<tr class="${e.st=='Nghỉ hẳn'?'gray':''}"><td class="l"><input style="width:80px" value="${esc(e.id)}" onchange="ren(${i},this.value)"></td>${I(i,'n')}${I(i,'cccd')}${I(i,'dob','date','m')}${SE(i,'sex',['','Nam','Nữ'])}${I(i,'pos')}${SE(i,'hd',HD)}${I(i,'hdd','date','m')}${M(i,'sal')}${M(i,'bh')}${I(i,'dep','number','s')}<td><select onchange="ch(()=>{S.emps[${i}].st=this.value;srt()});render()">${ST.map(x=>`<option ${x==e.st?'selected':''}>${x}</option>`).join('')}</select></td>${I(i,'acc')}${I(i,'bank')}<td><button class="btn" onclick="ask('Xóa nhân viên này?',()=>{ch(()=>S.emps.splice(${i},1));render()})">Xóa</button></td></tr>`).join('')}</table></div>`}
+function syncEmpLastHist(i,k){const e=S.emps[i];if(e&&Array.isArray(e.hist)&&e.hist.length)e.hist[e.hist.length-1].next=empSnap(e);}
+const fmtDt=d=>d&&/^\d{4}-\d{2}-\d{2}$/.test(d)?`${d.slice(8,10)}/${d.slice(5,7)}/${d.slice(0,4)}`:(d||'');
+function empDiffHtml(h){
+  const p=empSnap(h.prev),n=empSnap(h.next),d=[];
+  if(p.sal!==n.sal)d.push(`<div><b>Lương CB:</b> <span class="st">${F(p.sal)}</span> → <b style="color:var(--pr)">${F(n.sal)}</b></div>`);
+  if(p.bh!==n.bh)d.push(`<div><b>Lương BHXH:</b> <span class="st">${F(p.bh)}</span> → <b style="color:var(--pr)">${F(n.bh)}</b></div>`);
+  if(p.pos!==n.pos)d.push(`<div><b>Chức vụ:</b> <span class="st">${esc(p.pos||'(trống)')}</span> → <b style="color:var(--pr)">${esc(n.pos||'(trống)')}</b></div>`);
+  if(p.hd!==n.hd)d.push(`<div><b>HĐLĐ:</b> <span class="st">${esc(p.hd||'(trống)')}</span> → <b style="color:var(--pr)">${esc(n.hd||'(trống)')}</b></div>`);
+  if(p.dep!==n.dep)d.push(`<div><b>Số NPT:</b> <span class="st">${p.dep}</span> → <b style="color:var(--pr)">${n.dep}</b></div>`);
+  if(p.st!==n.st)d.push(`<div><b>Tình trạng:</b> <span class="st">${esc(p.st)}</span> → <b style="color:var(--pr)">${esc(n.st)}</b></div>`);
+  if(!d.length)d.push(`<div class="st">Cập nhật hồ sơ (không đổi mức lương/chức vụ)</div>`);
+  return d.join('');
+}
+function addEmpAdj(empId,data){
+  const e=S.emps.find(x=>x.id===empId);if(!e)return;
+  const eff=(data?.eff??$('#adj-eff')?.value??'').trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(eff))return alert('Vui lòng chọn ngày bắt đầu hiệu lực hợp lệ.');
+  const qd=(data?.qd??$('#adj-qd')?.value??'').trim();
+  const note=(data?.note??$('#adj-note')?.value??'').trim();
+  const parseM=v=>R(+String(v??'').replace(/[^\d]/g,'')||0);
+  const next=empSnap({
+    sal:data?.sal!==undefined?R(data.sal):parseM($('#adj-sal')?.value),
+    bh:data?.bh!==undefined?R(data.bh):parseM($('#adj-bh')?.value),
+    pos:data?.pos!==undefined?data.pos:($('#adj-pos')?.value??e.pos),
+    hd:data?.hd!==undefined?data.hd:($('#adj-hd')?.value??e.hd),
+    dep:data?.dep!==undefined?+data.dep:+(($('#adj-dep')?.value)??e.dep)||0,
+    st:data?.st!==undefined?data.st:($('#adj-st')?.value??e.st)
+  });
+  const ey=+eff.slice(0,4),em=+eff.slice(5,7);
+  ch(()=>{
+    e.hist=sortEmpHist(e.hist);
+    const prev=empOn(e,eff);
+    const rec={id:'h'+Date.now()+Math.random().toString(36).slice(2,5),eff,qd,note,prev,next,createdAt:Date.now()};
+    e.hist.push(rec);
+    e.hist=sortEmpHist(e.hist);
+    const idx=e.hist.findIndex(x=>x.id===rec.id);
+    if(idx>0)e.hist[idx].prev=empSnap(e.hist[idx-1].next);
+    if(idx>=0&&idx<e.hist.length-1)e.hist[idx+1].prev=empSnap(e.hist[idx].next);
+    Object.assign(e,empSnap(e.hist[e.hist.length-1].next));
+    srt();
+  },true);
+  render();
+  toast(isLocked(ey,em)?`✓ Đã lưu biến động từ ${fmtDt(eff)} (Lưu ý: kỳ ${em}/${ey} đang khóa sổ nên số liệu chốt tháng đó không đổi)`:`✓ Đã cập nhật thông tin & lưu biến động từ ${fmtDt(eff)}!`);
+}
+function delEmpAdj(empId,histId){
+  const e=S.emps.find(x=>x.id===empId);if(!e||!Array.isArray(e.hist))return;
+  ask('Xóa quyết định biến động này khỏi lịch sử nhân viên?',()=>{
+    ch(()=>{
+      e.hist=sortEmpHist(e.hist);
+      const idx=e.hist.findIndex(x=>x.id===histId);
+      if(idx<0)return;
+      const delPrev=empSnap(e.hist[idx].prev);
+      e.hist.splice(idx,1);
+      if(!e.hist.length){
+        Object.assign(e,delPrev);
+      }else{
+        if(idx===0)e.hist[0].prev=delPrev;
+        for(let k=1;k<e.hist.length;k++)e.hist[k].prev=empSnap(e.hist[k-1].next);
+        Object.assign(e,empSnap(e.hist[e.hist.length-1].next));
+      }
+      srt();
+    },true);
+    render();
+    toast('Đã xóa biến động và khôi phục thông tin tương ứng');
+  });
+}
+function empExpPanel(e){
+  const hs=[...(e.hist||[])].reverse();
+  const defEff=ym()+'-01';
+  return `<tr class="emp-exp"><td colspan="15"><div class="emp-exp-box">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <div><b>Điều chỉnh &amp; Lịch sử biến động: ${esc(e.id)} - ${esc(e.n)}</b> <span class="st">· Hiện tại: <b>${esc(e.pos||'Chưa có chức vụ')}</b> · Lương CB: <b>${F(e.sal||0)}đ</b> · BHXH: <b>${F(e.bh||0)}đ</b> · NPT: <b>${e.dep||0}</b></span></div>
+      <button class="btn" onclick="empExp=null;render()">Thu gọn ▴</button>
+    </div>
+    <div style="background:var(--in);border:1px solid var(--bd);border-radius:8px;padding:10px 12px">
+      <b style="font-size:13px">+ Thêm quyết định điều chỉnh mới (tự cập nhật hồ sơ NLĐ &amp; áp dụng vào bảng lương từ ngày hiệu lực)</b>
+      <div class="emp-exp-grid">
+        <label>Ngày bắt đầu hiệu lực *<input id="adj-eff" type="date" value="${defEff}"></label>
+        <label>Số quyết định<input id="adj-qd" placeholder="VD: QĐ-05/2026"></label>
+        <label>Chức vụ mới<input id="adj-pos" value="${esc(e.pos||'')}"></label>
+        <label>Hợp đồng lao động<select id="adj-hd">${HD.map(x=>`<option ${x==e.hd?'selected':''}>${x}</option>`).join('')}</select></label>
+        <label>Lương cơ bản mới (đ)<input id="adj-sal" inputmode="numeric" value="${F(e.sal||0)}" onchange="this.value=F(+this.value.replace(/[^0-9]/g,'')||0)"></label>
+        <label>Lương đóng BHXH mới (đ)<input id="adj-bh" inputmode="numeric" value="${F(e.bh||0)}" onchange="this.value=F(+this.value.replace(/[^0-9]/g,'')||0)"></label>
+        <label>Số người phụ thuộc mới<input id="adj-dep" type="number" min="0" value="${e.dep||0}"></label>
+        <label>Tình trạng mới<select id="adj-st">${ST.map(x=>`<option ${x==e.st?'selected':''}>${x}</option>`).join('')}</select></label>
+        <label>Ghi chú / Lý do<input id="adj-note" placeholder="VD: Tăng lương, bổ nhiệm..."></label>
+      </div>
+      <div class="row" style="margin:6px 0 0"><button class="btn pr" onclick="addEmpAdj('${esc(e.id)}')">Lưu quyết định điều chỉnh</button><span class="st">Khi đổi giữa tháng (VD ngày 16), ngày trước hiệu lực tính mức cũ, từ ngày hiệu lực tính mức mới.</span></div>
+    </div>
+    <div style="margin-top:10px"><b style="font-size:13px">Lịch sử biến động (${hs.length} quyết định)</b>
+    ${hs.length?`<table><tr><th>Hiệu lực từ</th><th>Số QĐ</th><th>Trước biến động → Sau biến động</th><th>Ghi chú</th><th></th></tr>${hs.map(h=>`<tr><td><b>${fmtDt(h.eff)}</b></td><td>${esc(h.qd||'—')}</td><td class="l">${empDiffHtml(h)}</td><td class="l">${esc(h.note||'')}</td><td><button class="btn" onclick="delEmpAdj('${esc(e.id)}','${esc(h.id)}')">Xóa</button></td></tr>`).join('')}</table>`:`<div class="st" style="margin-top:4px">Chưa có lịch sử điều chỉnh nào. Nhập quyết định bên trên để ghi nhận lần thay đổi đầu tiên.</div>`}
+    </div>
+  </div></td></tr>`;
+}
+function em(){const M=(i,k)=>`<td style="text-align:right"><input class="m" style="text-align:right" inputmode="numeric" value="${F(S.emps[i][k]||0)}" onchange="ch(()=>{S.emps[${i}].${k}=R(+this.value.replace(/[^0-9]/g,''));syncEmpLastHist(${i},'${k}')});this.value=F(S.emps[${i}].${k})"></td>`,I=(i,k,t='text',w='w')=>`<td class="l"><input class="${w}" type="${t}" value="${esc(S.emps[i][k]??'')}" onchange="ch(()=>{S.emps[${i}].${k}=${t=='number'?'+':''}this.value;syncEmpLastHist(${i},'${k}')})"></td>`,SE=(i,k,o)=>`<td><select onchange="ch(()=>{S.emps[${i}].${k}=this.value;syncEmpLastHist(${i},'${k}')})">${o.map(x=>`<option ${x==S.emps[i][k]?'selected':''}>${x}</option>`).join('')}</select></td>`;
+return `<div class="card wrap"><div class="row"><button class="btn pr" onclick="ch(()=>{S.emps.push(emp0('NV'+String(S.emps.length+1).padStart(3,'0'),'',0,0));srt()});render()">+ Thêm nhân viên</button><label class="btn">Import (Excel/CSV)<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impEmp(this)"></label><button class="btn" onclick="tpl()">Tải file mẫu</button><span class="st">Bấm <b>▸ Điều chỉnh</b> ở cuối dòng để cập nhật lương/chức vụ theo Số QĐ &amp; Ngày hiệu lực (tự giữ lịch sử và áp dụng đúng kỳ lương).</span></div><table class="fz"><tr>${EH.map(h=>`<th>${h}</th>`).join('')}<th>Điều chỉnh / Xóa</th></tr>${S.emps.map((e,i)=>{const isExp=empExp===e.id,hc=(e.hist||[]).length;return `<tr class="${e.st=='Nghỉ hẳn'?'gray':''}"><td class="l"><input style="width:80px" value="${esc(e.id)}" onchange="ren(${i},this.value)"></td>${I(i,'n')}${I(i,'cccd')}${I(i,'dob','date','m')}${SE(i,'sex',['','Nam','Nữ'])}${I(i,'pos')}${SE(i,'hd',HD)}${I(i,'hdd','date','m')}${M(i,'sal')}${M(i,'bh')}${I(i,'dep','number','s')}<td><select onchange="ch(()=>{S.emps[${i}].st=this.value;syncEmpLastHist(${i},'st');srt()});render()">${ST.map(x=>`<option ${x==e.st?'selected':''}>${x}</option>`).join('')}</select></td>${I(i,'acc')}${I(i,'bank')}<td style="white-space:nowrap"><button class="btn ${isExp?'pr':''}" onclick="empExp=empExp==='${esc(e.id)}'?null:'${esc(e.id)}';render()">${isExp?'▾ Thu gọn':'▸ Điều chỉnh'}${hc?` (${hc})`:''}</button> <button class="btn" onclick="ask('Xóa nhân viên này?',()=>{if(empExp==='${esc(e.id)}')empExp=null;ch(()=>S.emps.splice(${i},1));render()})">Xóa</button></td></tr>${isExp?empExpPanel(e):''}`}).join('')}</table></div>`}
 function ren(i,v){const o=S.emps[i].id;if(!v||v===o)return;ch(()=>{
   Object.keys(S.att).filter(k=>k.startsWith(o+'|')).forEach(k=>{S.att[v+k.slice(o.length)]=S.att[k];delete S.att[k]});
   [S.cc,S.adv,S.adv2,S.ovr,S.ovr15,S.ovr16].forEach(m=>{if(!m)return;Object.keys(m).filter(k=>k.startsWith(o+'|')).forEach(k=>{m[v+k.slice(o.length)]=m[k];delete m[k]});});
@@ -396,9 +512,9 @@ function cellInp(eId,k,val,isOvd,mode){
 }
 
 function tplPr(){
-  const PR_IH=['Mã','Họ tên','Công TT','Ngày công',...COL.map(c=>LX[c])];
+  const PR_IH=['Mã','Họ tên','Lương cơ bản','Công TT','Ngày công',...COL.map(c=>LX[c])];
   const E=actsOf();
-  const rows=E.length?E.map(e=>[e.id,e.n,...Array(COL.length+2).fill('')]):[['NV001','Nguyễn Văn Mẫu',26,26,10400000,0,700000,0,400000,11500000,800000,150000,100000,10800000,15500000,0,0,10450000,0,10450000,50000,1700000,50000,300000,100000,200000,13850000]];
+  const rows=E.length?E.map(e=>[e.id,e.n,R(e.sal||0),...Array(COL.length+2).fill('')]):[['NV001','Nguyễn Văn Mẫu',10400000,26,26,10400000,0,700000,0,400000,11500000,800000,150000,100000,10800000,15500000,0,0,10450000,0,10450000,50000,1700000,50000,300000,100000,200000,13850000]];
   xs('mau-import-bang-luong-'+ym()+'.xlsx',[['Bảng lương '+S.m+'-'+S.y,[PR_IH,...rows]]]);
 }
 function parseImpNum(v,isFloat){
@@ -431,6 +547,7 @@ function parsePrSheet(a){
     const h=nhdr(rawH);if(!h)return;
     if(/^tháng$|^kỳ$|^thang$/.test(h))colMap[idx]='__ym';
     else if(/^mã(\s*nv)?$/.test(h))colMap[idx]='__id';
+    else if(/^lương cơ bản$|^lương cb$|^lương đóng bhxh$/.test(h))return;
     else if(/^công\s*tt$|^công thực tế$/.test(h))colMap[idx]='std';
     else if(/^ngày công$|^công hưởng lương$/.test(h))colMap[idx]='paid';
     else{
@@ -502,14 +619,14 @@ function impPr(i){
 }
 function prTable(){
   const ed=prEdit&&!isLocked(),E=actsOf(),r=E.map(e=>calc(e,S.y,S.m,0,ed)),c=k=>' class="'+cls(k)+'"';
-  return `<table class="fz two"><tr><th rowspan="2">Mã</th><th rowspan="2">Họ tên</th><th rowspan="2">Ngày công</th>${GR.map((g,i)=>`<th colspan="${g[1]}"${c(FP[i])} style="text-align:center">${g[0]}</th>`).join('')}</tr><tr>${COL.map(k=>`<th${c(k)}>${LB[k]}</th>`).join('')}</tr>${E.map((e,i)=>`<tr><td>${esc(e.id)}</td><td class="l">${esc(e.n)}</td><td>${r[i].ov?.paid!==undefined?`<span class="ovd-v" title="Ngày công đã import/chỉnh tay">${r[i].paid.toFixed(4)}</span>`:r[i].paid.toFixed(4)}</td>${COL.map(k=>{const isOvd=r[i].ov?.[k]!==undefined;return `<td${c(k)}>${ed?cellInp(e.id,k,r[i][k],isOvd,0):`<span class="${isOvd?'ovd-v':''}" title="${isOvd?'Số đã chỉnh tay & lưu':''}">${F(r[i][k])}</span>`}</td>`}).join('')}</tr>`).join('')}<tr class="ft"><th colspan="3">TỔNG</th>${COL.map(k=>`<th${c(k)}>${F(r.reduce((a,x)=>a+x[k],0))}</th>`).join('')}</tr></table>`;
+  return `<table class="fz fz3 two"><tr><th rowspan="2">Mã</th><th rowspan="2">Họ tên</th><th rowspan="2">Lương cơ bản</th><th rowspan="2">Ngày công</th>${GR.map((g,i)=>`<th colspan="${g[1]}"${c(FP[i])} style="text-align:center">${g[0]}</th>`).join('')}</tr><tr>${COL.map(k=>`<th${c(k)}>${LB[k]}</th>`).join('')}</tr>${E.map((e,i)=>{const sal=R(e.sal||0),bh=R(e.bh||0),salHtml=bh!==sal?`<div>${F(sal)}</div><small class="st" title="Lương đóng BHXH: ${F(bh)}">BH: ${F(bh)}</small>`:F(sal);return `<tr><td>${esc(e.id)}</td><td class="l">${esc(e.n)}</td><td title="Lương CB: ${F(sal)} · Lương đóng BHXH: ${F(bh)}">${salHtml}</td><td>${r[i].ov?.paid!==undefined?`<span class="ovd-v" title="Ngày công đã import/chỉnh tay">${r[i].paid.toFixed(4)}</span>`:r[i].paid.toFixed(4)}</td>${COL.map(k=>{const isOvd=r[i].ov?.[k]!==undefined;return `<td${c(k)}>${ed?cellInp(e.id,k,r[i][k],isOvd,0):`<span class="${isOvd?'ovd-v':''}" title="${isOvd?'Số đã chỉnh tay & lưu':''}">${F(r[i][k])}</span>`}</td>`}).join('')}</tr>`}).join('')}<tr class="ft"><th colspan="2">TỔNG</th><th>${F(E.reduce((a,e)=>a+R(e.sal||0),0))}</th><th></th>${COL.map(k=>`<th${c(k)}>${F(r.reduce((a,x)=>a+x[k],0))}</th>`).join('')}</tr></table>`;
 }
 function pr(){const z=lg('zm')||'100',cnt=ovrCount(0,prEdit),lk=isLocked(),li=lockInfo();
-return `<div class="card"><div class="row np"><span class="st">Cỡ hiển thị:</span><select onchange="ls('zm',this.value);render()">${[70,80,90,100,115,130].map(x=>`<option ${x==z?'selected':''}>${x}</option>`).join('')}</select><span class="st">%</span><select onchange="XP=this.value">${[['m','Tháng'],['q','Quý'],['y','Năm']].map(([v,l])=>`<option value="${v}" ${v==XP?'selected':''}>${l}</option>`).join('')}</select><button class="btn" onclick="xl()">Xuất Excel</button><button class="btn" onclick="tplPr()">Tải mẫu import</button>${lk?`<button class="btn lk" onclick="unlockPeriod()">🔒 Đã khóa sổ · Mở sổ lại</button><span class="wa st">Đã chốt số liệu${li?.at?' lúc '+new Date(li.at).toLocaleString('vi-VN'):''} (không tự tính lại)</span>`:`<label class="btn">Import bảng lương<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impPr(this)"></label>${prEdit?`<button class="btn pr" onclick="saveEdit(0)">Lưu</button><button class="btn" onclick="cancelEdit(0)">Hủy</button>${cnt?`<button id="btn-reset-ovr" class="btn" onclick="resetOvr(0)">Đặt lại tự động (${cnt})</button>`:''}<span class="wa st">Đang sửa số liệu — bấm <b>Lưu</b> để ghi nhận vào hệ thống</span>`:`<button class="btn pr" onclick="startEdit(0)">Sửa</button><button class="btn ul" onclick="lockPeriod()">Khóa sổ</button>${cnt?`<span class="ok st">✓ Đã lưu (${cnt} ô chỉnh tay / import)</span>`:`<span class="st">Bấm <b>Sửa</b>, <b>Import bảng lương</b> (khi không có chấm công), hoặc <b>Khóa sổ</b> kỳ ${S.m}/${S.y}.</span>`}`}`}</div><div id="pr-tbl" class="wrap" style="zoom:${z}%;max-height:calc((100vh - 230px)*${100/z})">${prTable()}</div></div>`}
+return `<div class="card"><div class="row np"><span class="st">Cỡ hiển thị:</span><select onchange="ls('zm',this.value);render()">${[70,80,90,100,115,130].map(x=>`<option ${x==z?'selected':''}>${x}</option>`).join('')}</select><span class="st">%</span><select onchange="XP=this.value">${[['m','Tháng'],['q','Quý'],['y','Năm']].map(([v,l])=>`<option value="${v}" ${v==XP?'selected':''}>${l}</option>`).join('')}</select><button class="btn" onclick="xlPr()">Xuất Excel</button><button class="btn" onclick="tplPr()">Tải mẫu import</button>${lk?`<button class="btn lk" onclick="unlockPeriod()">🔒 Đã khóa sổ · Mở sổ lại</button><span class="wa st">Đã chốt số liệu${li?.at?' lúc '+new Date(li.at).toLocaleString('vi-VN'):''} (không tự tính lại)</span>`:`<label class="btn">Import bảng lương<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impPr(this)"></label>${prEdit?`<button class="btn pr" onclick="saveEdit(0)">Lưu</button><button class="btn" onclick="cancelEdit(0)">Hủy</button>${cnt?`<button id="btn-reset-ovr" class="btn" onclick="resetOvr(0)">Đặt lại tự động (${cnt})</button>`:''}<span class="wa st">Đang sửa số liệu — bấm <b>Lưu</b> để ghi nhận vào hệ thống</span>`:`<button class="btn pr" onclick="startEdit(0)">Sửa</button><button class="btn ul" onclick="lockPeriod()">Khóa sổ</button>${cnt?`<span class="ok st">✓ Đã lưu (${cnt} ô chỉnh tay / import)</span>`:`<span class="st">Bấm <b>Sửa</b>, <b>Import bảng lương</b> (khi không có chấm công), hoặc <b>Khóa sổ</b> kỳ ${S.m}/${S.y}.</span>`}`}`}</div><div id="pr-tbl" class="wrap" style="zoom:${z}%;max-height:calc((100vh - 230px)*${100/z})">${prTable()}</div></div>`}
 function coBlock(){const o=S.co;return `<div style="text-align:left;font-size:13px;line-height:1.35"><b>${esc(o.n||'')}</b><br>${esc(o.a||'')}${o.t?'<br>MST: '+esc(o.t):''}</div>`}
-function slipInner(e,id){const dm=slMode=='a'?15:0,ad=dm===15,c=calc(e,S.y,S.m,dm),L=(a,b,t)=>`<tr${t?' class="tot"':''}><td class="l">${a}</td><td>${b}</td></tr>`;
-const info=`<div class="st" style="line-height:1.5;margin:6px 0"><b>Họ tên:</b> ${esc(e.n)} &nbsp; <b>Chức danh:</b> ${esc(e.pos||'')} &nbsp; <b>Mã NV:</b> ${esc(e.id)}<br><b>Số CCCD:</b> ${esc(e.cccd||'')}<br><b>Số TK:</b> ${esc(e.acc||'')} &nbsp; <b>Ngân hàng:</b> ${esc(e.bank||'')}</div>`;
-const rows=ad?`${L('Công thực tế / hưởng lương',c.std+' / '+c.paid.toFixed(4))}${L('Lương công (công đi làm)',F(c.wage))}${L('Tiền ăn ca',F(c.cH))}${L('Tiền OT',F(c.oT))}${L('Cơm OT',F(c.cO))}${L('TỔNG TẠM ỨNG (1-15)',F(c.adv),1)}`:`${L('Lương cơ bản',F(e.sal))}${L('Công thực tế / hưởng lương',c.std+' / '+c.paid.toFixed(4))}${L('Lương công',F(c.wage))}${L('Tiền ăn ca',F(c.cH))}${L('Tiền OT',F(c.oT))}${L('Cơm OT',F(c.cO))}${L('Chuyên cần'+(c.ok?'':' (không đạt)'),F(c.chuyen))}${L('TỔNG LƯƠNG',F(c.tot),1)}${L('BHXH',F(-c.bh))}${L('BHYT',F(-c.yt))}${L('BHTN',F(-c.tn))}${L('Thu nhập chịu thuế',F(c.tk))}${L('Giảm trừ gia cảnh',F(c.gt))}${L('Thu nhập tính thuế',F(c.tt))}${L('Thuế TNCN',F(-c.tx))}${L('LƯƠNG THỰC NHẬN',F(c.net),1)}${L('Đã tạm ứng (1-15)',F(-c.adv))}${L('LƯƠNG CÒN LẠI (CUỐI CHUYỂN KHOẢN)',F(c.rem),1)}${L('Đoàn phí công đoàn (thu sau, chưa trừ)',F(c.df))}`;
+function slipInner(e,id){const dm=slMode=='a'?15:0,ad=dm===15,c=calc(e,S.y,S.m,dm),salShow=c.sal!==undefined?c.sal:e.sal,posShow=c.pos!==undefined?c.pos:(e.pos||''),L=(a,b,t)=>`<tr${t?' class="tot"':''}><td class="l">${a}</td><td>${b}</td></tr>`;
+const info=`<div class="st" style="line-height:1.5;margin:6px 0"><b>Họ tên:</b> ${esc(e.n)} &nbsp; <b>Chức danh:</b> ${esc(posShow)} &nbsp; <b>Mã NV:</b> ${esc(e.id)}<br><b>Số CCCD:</b> ${esc(e.cccd||'')}<br><b>Số TK:</b> ${esc(e.acc||'')} &nbsp; <b>Ngân hàng:</b> ${esc(e.bank||'')}</div>`;
+const rows=ad?`${L('Công thực tế / hưởng lương',c.std+' / '+c.paid.toFixed(4))}${L('Lương công (công đi làm)',F(c.wage))}${L('Tiền ăn ca',F(c.cH))}${L('Tiền OT',F(c.oT))}${L('Cơm OT',F(c.cO))}${L('TỔNG TẠM ỨNG (1-15)',F(c.adv),1)}`:`${L('Lương cơ bản',F(salShow))}${L('Công thực tế / hưởng lương',c.std+' / '+c.paid.toFixed(4))}${L('Lương công',F(c.wage))}${L('Tiền ăn ca',F(c.cH))}${L('Tiền OT',F(c.oT))}${L('Cơm OT',F(c.cO))}${L('Chuyên cần'+(c.ok?'':' (không đạt)'),F(c.chuyen))}${L('TỔNG LƯƠNG',F(c.tot),1)}${L('BHXH',F(-c.bh))}${L('BHYT',F(-c.yt))}${L('BHTN',F(-c.tn))}${L('Thu nhập chịu thuế',F(c.tk))}${L('Giảm trừ gia cảnh',F(c.gt))}${L('Thu nhập tính thuế',F(c.tt))}${L('Thuế TNCN',F(-c.tx))}${L('LƯƠNG THỰC NHẬN',F(c.net),1)}${L('Đã tạm ứng (1-15)',F(-c.adv))}${L('LƯƠNG CÒN LẠI (CUỐI CHUYỂN KHOẢN)',F(c.rem),1)}${L('Đoàn phí công đoàn (thu sau, chưa trừ)',F(c.df))}`;
 const ttl=ad?'PHIẾU TẠM ỨNG KỲ 1 (1-15)':'PHIẾU LƯƠNG (BẢNG LƯƠNG CÒN LẠI)';
 return `<div class="card slip"${id?' id="slip"':''}>${coBlock()}<h2>${ttl} THÁNG ${S.m}/${S.y}</h2>${info}<table>${rows}</table></div>`}
 function sl(){const E=actsOf();if(!E.length)return'';if(cur>=E.length)cur=0;const sel=E.filter(e=>slSel.has(e.id));
@@ -710,11 +827,44 @@ function cf(){
   <div class="row" style="margin-bottom:0;gap:6px"><span class="st">Các mốc hiệu lực đã lưu:</span>${histKeys.map(k=>{const lbl=k==='0000-01'?'Mốc gốc':`Từ ${+k.slice(5,7)}/${k.slice(0,4)}`,on=k===efKey;return `<span style="display:inline-flex;align-items:center;gap:4px;border:1px solid ${on?'var(--pr)':'var(--bd)'};background:${on?'var(--pr2)':'var(--card)'};border-radius:16px;padding:3px 10px;font-size:12px">${k==='0000-01'?`<span>${lbl}</span>`:`<a href="#" onclick="event.preventDefault();jumpYm(${+k.slice(0,4)},${+k.slice(5,7)})" style="color:inherit;text-decoration:none;font-weight:${on?700:500}">${lbl}</a><button type="button" title="Xóa mốc này" onclick="delPHist('${k}')" style="border:0;background:transparent;color:var(--mu);cursor:pointer;padding:0 2px;font-weight:700">×</button>`}</span>`}).join('')}</div></div>
   <div class="cg">${PD.map(([g,l])=>`<div class="card"><b>${g}</b>${l.map(([k,n,t])=>`<div class="pg"><span>${n}</span><span><input inputmode="decimal"${lk?' disabled':''} value="${pv(t,curP[k])}" onchange="pf('${k}','${t}',this)"> ${t=='p'?'%':t=='m'?'đ':''}</span></div>`).join('')}</div>`).join('')}</div><div class="st">Thông tin công ty & tất cả tham số theo kỳ hiệu lực tự động lưu lại vào bộ nhớ trình duyệt và đồng bộ lên hệ thống ngay khi nhập. Biểu thuế TNCN 5 bậc (5/10/20/30/35%) theo Luật Thuế TNCN 2025 được cài cố định trong phần mềm.</div>`}
 function bk(){return `<div class="card"><div class="row"><b>Xuất Excel (nhiều sheet)</b><select onchange="XP=this.value">${[['m','Tháng '+S.m],['q','Quý '+Math.ceil(S.m/3)],['y','Cả năm '+S.y]].map(([v,l])=>`<option value="${v}" ${v==XP?'selected':''}>${l}</option>`).join('')}</select><button class="btn pr" onclick="xl()">Xuất file Excel</button></div></div><div class="card"><div class="row"><b>Sao lưu</b><button class="btn pr" onclick="mkBk('Thủ công')">Sao lưu ngay</button><button class="btn" onclick="dlf('luong-backup-'+Date.now()+'.json',JSON.stringify(S))">Tải bản sao lưu (JSON)</button><label class="btn">Nạp từ file JSON<input type="file" accept=".json" hidden onchange="imp(this)"></label></div><div id="bl" class="st">Đang tải…</div></div>`}
+function buildPrSheets(y=S.y,m=S.m,mode=XP){
+  const q=Math.ceil(m/3),ms=mode=='y'?[1,2,3,4,5,6,7,8,9,10,11,12]:mode=='q'?[0,1,2].map(i=>(q-1)*3+1+i):[m];
+  const hdr=['Mã','Họ tên','Lương cơ bản','Lương đóng BHXH','Công TT','Ngày công',...COL.map(c=>LX[c])];
+  const sheets=ms.map(mm=>{
+    const E=actsOf(y,mm),rows=E.map(e=>{const r=calc(e,y,mm);return{e,r,arr:[e.id,e.n,R(e.sal||0),R(e.bh||0),r.std,r.paid,...COL.map(c=>r[c])]};});
+    const tot=['','TỔNG',E.reduce((a,e)=>a+R(e.sal||0),0),E.reduce((a,e)=>a+R(e.bh||0),0),'','', ...COL.map(c=>rows.reduce((a,x)=>a+x.r[c],0))];
+    return ['Tháng '+mm+'-'+y,[hdr,...rows.map(x=>x.arr),tot]];
+  });
+  if(mode==='q'||mode==='y'){
+    const map=new Map(),order=[];
+    S.emps.forEach(e=>{if(e.st!='Nghỉ hẳn'){map.set(e.id,{e,sal:R(e.sal||0),bh:R(e.bh||0),std:0,paid:0,cols:{}});order.push(e.id);}});
+    ms.forEach(mm=>{
+      actsOf(y,mm).forEach(e=>{
+        const r=calc(e,y,mm);
+        let cur=map.get(e.id);
+        if(!cur){cur={e,sal:R(e.sal||0),bh:R(e.bh||0),std:0,paid:0,cols:{}};map.set(e.id,cur);order.push(e.id);}
+        else{cur.e=e;cur.sal=R(e.sal||0);cur.bh=R(e.bh||0);}
+        cur.std+=r.std;cur.paid+=r.paid;
+        COL.forEach(c=>{cur.cols[c]=(cur.cols[c]||0)+r[c];});
+      });
+    });
+    const sumRows=order.map(id=>map.get(id)).map(o=>[o.e.id,o.e.n,o.sal,o.bh,+o.std.toFixed(4),+o.paid.toFixed(4),...COL.map(c=>R(o.cols[c]||0))]);
+    const sumTot=['','TỔNG',order.reduce((a,id)=>a+map.get(id).sal,0),order.reduce((a,id)=>a+map.get(id).bh,0),'','', ...COL.map((c,idx)=>sumRows.reduce((a,rw)=>a+rw[6+idx],0))];
+    sheets.push([mode==='q'?('Tổng Quý '+q+'-'+y):('Tổng Năm '+y),[hdr,...sumRows,sumTot]]);
+  }
+  const fname='bang-luong-'+(mode==='y'?y:mode==='q'?(y+'-Q'+q):ymk(y,m))+'.xlsx';
+  return{fname,sheets};
+}
+function xlPr(){
+  if(typeof XLSX=='undefined')return alert('Chưa tải được thư viện Excel');
+  const{fname,sheets}=buildPrSheets(S.y,S.m,XP);
+  xs(fname,sheets);
+}
 function xl(){if(typeof XLSX=='undefined')return alert('Chưa tải được thư viện Excel');const y=S.y,ms=XP=='y'?[1,2,3,4,5,6,7,8,9,10,11,12]:XP=='q'?[0,1,2].map(i=>(Math.ceil(S.m/3)-1)*3+1+i):[S.m],W=XLSX.utils.book_new(),A=(n,a)=>XLSX.utils.book_append_sheet(W,XLSX.utils.aoa_to_sheet([[S.co.n],[S.co.a],[S.co.t?'MST: '+S.co.t:''],[],...a]),n),inP=k=>{const d=k.split('|')[1];return d&&+d.slice(0,4)==y&&ms.includes(+d.slice(5,7))},empName=id=>(S.emps.find(e=>e.id===id)||{}).n||'';
 A('Nhân viên',[EH,...S.emps.map(ER)]);
 A('Chấm công',[['Mã','Họ tên','Ngày','Giờ','Phút','OT giờ','OT phút','Loại nghỉ','Hệ số OT','Cơm tay'],...Object.keys(S.att).filter(inP).sort((a,b)=>a.split('|')[1]<b.split('|')[1]?-1:1).map(k=>{const a=S.att[k],[id,dt]=k.split('|');return[id,empName(id),dt,a.h,a.m,a.oh,a.om,a.lv,a.rate,a.tick]})]);
 A('Tạm ứng 1-15',[['Tháng','Mã','Họ tên','Công TT','Ngày công','Lương công','Tiền ăn ca','Tiền OT','Cơm OT','Tổng tạm ứng tính','Thực chi'],...ms.flatMap(m=>actsOf(y,m).map(e=>{const r=calc(e,y,m,15);return[m+'/'+y,e.id,e.n,r.std,r.paid,r.wage,r.cH,r.oT,r.cO,r.advc,r.adv]}))]);
-A('Bảng lương',[['Tháng','Mã','Họ tên','Công TT','Ngày công',...COL.map(c=>LX[c])],...ms.flatMap(m=>actsOf(y,m).map(e=>{const r=calc(e,y,m);return[m+'/'+y,e.id,e.n,r.std,r.paid,...COL.map(c=>r[c])]}))]);
+A('Bảng lương',[['Tháng','Mã','Họ tên','Lương cơ bản','Lương đóng BHXH','Công TT','Ngày công',...COL.map(c=>LX[c])],...ms.flatMap(m=>actsOf(y,m).map(e=>{const r=calc(e,y,m);return[m+'/'+y,e.id,e.n,R(e.sal||0),R(e.bh||0),r.std,r.paid,...COL.map(c=>r[c])]}))]);
 A('Thưởng-Phúc lợi',[['Bảng thưởng','Tháng','Mã','Họ tên','Số tiền'],...S.bt.filter(b=>b.saved!==false&&String(b.ym||'').startsWith(y+'-')&&ms.includes(+b.ym.slice(5,7))).flatMap(b=>S.emps.filter(e=>b.on[e.id]!==false&&+b.amt[e.id]).map(e=>[b.name,b.ym,e.id,e.n,R(+b.amt[e.id])]))]);
 const ev=[...new Set(S.bt.filter(b=>b.saved!==false&&String(b.ym||'').startsWith(y+'-')&&ms.includes(+b.ym.slice(5,7))).map(b=>b.name))];A('Thống kê thu nhập',[['Mã','Họ tên','Công TT','Ngày công',...SK.map(k=>LX[k])],...S.emps.map(e=>{const o=sagg(e,ms,ev);return e.st=='Nghỉ hẳn'&&!o.cost?null:[e.id,e.n,o.std,o.paid,...SK.map(k=>o[k])]}).filter(Boolean)]);
 const pEnd=paramsOf(y,ms[ms.length-1]);A('Tham số',[['Tham số (áp dụng kỳ '+ms[ms.length-1]+'/'+y+')','Giá trị'],...PD.flatMap(([g,l])=>l.map(([k,n,t])=>[g+' - '+n,pEnd[k]]))]);
